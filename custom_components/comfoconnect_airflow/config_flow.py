@@ -14,11 +14,9 @@ from .coordinator import loaded_bridges
 class AirflowConfigFlow(ConfigFlow, domain=DOMAIN):
     """Add the airflows of a bridge that the ComfoConnect integration is connected to."""
 
-    VERSION = 1
-
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Pick the bridge, or take the only one."""
-        configured = {entry.unique_id for entry in self._async_current_entries(include_ignore=False)}
+        configured = self._async_current_ids(include_ignore=False)
         bridges = {uuid: entry.title for uuid, entry in loaded_bridges(self.hass).items() if uuid not in configured}
         if not bridges:
             return self.async_abort(reason="already_configured" if configured else "no_bridges")

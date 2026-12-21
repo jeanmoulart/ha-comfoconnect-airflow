@@ -7,9 +7,10 @@ import dataclasses
 import logging
 
 from aiocomfoconnect import ComfoConnect
+from aiocomfoconnect.const import ConnectionState
 from aiocomfoconnect.exceptions import AioComfoConnectError, ComfoConnectRmiError
 from aiocomfoconnect.properties import PropertyConstraints
-from homeassistant.config_entries import ConfigEntry, ConfigEntryState
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -26,8 +27,8 @@ def loaded_bridges(hass: HomeAssistant) -> dict[str, ConfigEntry]:
     """Return the loaded ComfoConnect entries by bridge UUID, for those that share an aiocomfoconnect session."""
     return {
         entry.runtime_data.uuid: entry
-        for entry in hass.config_entries.async_entries(PARENT_DOMAIN)
-        if entry.state is ConfigEntryState.LOADED and isinstance(getattr(entry, "runtime_data", None), ComfoConnect)
+        for entry in hass.config_entries.async_loaded_entries(PARENT_DOMAIN)
+        if isinstance(getattr(entry, "runtime_data", None), ComfoConnect)
     }
 
 
@@ -38,19 +39,18 @@ class BridgeUnavailable(HomeAssistantError):
 class AirflowCoordinator(DataUpdateCoordinator[dict[str, PropertyConstraints]]):
     """Poll the four airflows in one request; read their limits again when something may have changed them."""
 
-    config_entry: ConfigEntry
-
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         """Initialize the coordinator for the bridge of this entry."""
-        super().__init__(hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL)
+        super().__init__(
+            hass, _LOGGER, config_entry=entry, name=DOMAIN, update_interval=UPDATE_INTERVAL, always_update=False
+        )
         self.bridge_uuid: str = entry.data[CONF_BRIDGE_UUID]
         self._limits_stale = True
 
     def _bridge(self) -> ComfoConnect:
         """Return the session of the ComfoConnect integration, looked up each time since a reload replaces it."""
         entry = loaded_bridges(self.hass).get(self.bridge_uuid)
-        # The ComfoConnect integration tells whether its session is up; without that, a request would only time out.
-        if entry is None or not getattr(entry.runtime_data, "is_available", True):
+        if entry is None or entry.runtime_data.connection_state != ConnectionState.CONNECTED:
             raise BridgeUnavailable(translation_domain=DOMAIN, translation_key="bridge_unavailable")
         return entry.runtime_data
 
@@ -58,9 +58,9 @@ class AirflowCoordinator(DataUpdateCoordinator[dict[str, PropertyConstraints]]):
         """Read the four values; read their limits too on the first poll, after a write or when a value changed."""
         try:
             bridge = self._bridge()
-            if self.data is not None and not self._limits_stale:
+            if not self._limits_stale:
                 values = await bridge.get_properties(list(AIRFLOW_PROPERTIES.values()))
-                if all(self.data[key].value == value for key, value in zip(AIRFLOW_PROPERTIES, values, strict=True)):
+                if values == [self.data[key].value for key in AIRFLOW_PROPERTIES]:
                     return self.data
                 # Changed on the unit or in the app. The limits of one speed may depend on the others.
             data = await self._read_all(bridge)

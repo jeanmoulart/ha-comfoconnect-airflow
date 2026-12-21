@@ -35,18 +35,21 @@ async def async_setup_entry(
 def _device_info(hass: HomeAssistant, bridge_uuid: str) -> DeviceInfo:
     """Describe the ventilation unit like the device of the ComfoConnect integration.
 
-    Since Home Assistant 2026.12, identifiers are unique per config entry: the two integrations each get a device, which
-    Home Assistant links. Without a name, ours would be named after this entry. Before, there is one shared device, and
-    the ComfoConnect integration, its primary entry, keeps its own name.
+    Identifiers are unique per config entry: the two integrations each get a device for the unit, which Home Assistant
+    links. Without a name, ours would have none, or be named after this entry.
     """
     identifier = (PARENT_DOMAIN, bridge_uuid)
-    fields: dict = {"identifiers": {identifier}}
+    parent = None
     if (parent_entry := loaded_bridges(hass).get(bridge_uuid)) is not None:
         parent = dr.async_get(hass).async_get_device_by_identifier(identifier, parent_entry.entry_id)
-        if parent is not None:
-            fields |= {"name": parent.name_by_user or parent.name, "manufacturer": parent.manufacturer}
-            fields |= {"model": parent.model}
-    return DeviceInfo(**fields)
+    if parent is None:
+        return DeviceInfo(identifiers={identifier})
+    return DeviceInfo(
+        identifiers={identifier},
+        name=parent.name_by_user or parent.name,
+        manufacturer=parent.manufacturer,
+        model=parent.model,
+    )
 
 
 class AirflowNumber(CoordinatorEntity[AirflowCoordinator], NumberEntity):
