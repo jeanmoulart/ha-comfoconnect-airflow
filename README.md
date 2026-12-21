@@ -61,6 +61,19 @@ and step are the ones the unit reports, so a value it would refuse can't be ente
 - Nothing is ever written except when you set a value. The new value shows at once. The unit refuses requests for a
   moment after a write, so the four airflows and their limits are read back after 1, 2 and 4 seconds, until it answers.
 
+<!-- ha-marketplace:exclude-start -->
+## Development
+
+The tests run against a fake unit and a stand-in for the ComfoConnect integration, on the latest Home Assistant release
+and on the oldest one this integration supports:
+
+```sh
+uv venv --python 3.14 && uv pip install -r requirements_test.txt && .venv/bin/python -m pytest
+```
+
+`requirements_test_oldest.txt` installs the oldest supported release instead.
+<!-- ha-marketplace:exclude-end -->
+
 ## License
 
 MIT

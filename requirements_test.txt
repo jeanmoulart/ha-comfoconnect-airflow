@@ -1,0 +1,3 @@
+# The test package has the version of the Home Assistant release it brings.
+pytest-homeassistant[bluetooth]==2026.12.3
+aiocomfoconnect==0.4.5
