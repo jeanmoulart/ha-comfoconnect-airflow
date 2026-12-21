@@ -6,6 +6,17 @@ The [ComfoConnect integration](https://github.com/michaelarnauts/home-assistant-
 commissioning settings, changed on the unit's display or in the Zehnder app. This companion integration adds them as
 four numbers on the ventilation unit's device, for those who want to tune them without the installer menu.
 
+## Disclaimer
+
+This is an unofficial, community project. It is not affiliated with, endorsed or supported by Zehnder, nor by the
+authors of the ComfoConnect integration or of aiocomfoconnect. Zehnder, ComfoAir and ComfoConnect are trademarks of
+their owners, used here only to name the hardware this integration works with.
+
+It changes settings that an installer sets when commissioning the unit, so that it ventilates the home as designed and
+as local regulations may require. You are responsible for the values you set: check them with your installer if in
+doubt, and note the original values before changing them. The software is provided as is, without warranty of any kind
+(see the license), and you use it at your own risk.
+
 ## Requirements
 
 - Home Assistant 2025.2 or later.
