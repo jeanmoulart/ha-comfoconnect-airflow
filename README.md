@@ -12,10 +12,11 @@ This is an unofficial, community project. It is not affiliated with, endorsed or
 authors of the ComfoConnect integration or of aiocomfoconnect. Zehnder, ComfoAir and ComfoConnect are trademarks of
 their owners, used here only to name the hardware this integration works with.
 
-It changes settings that an installer sets when commissioning the unit, so that it ventilates the home as designed and
-as local regulations may require. You are responsible for the values you set: check them with your installer if in
-doubt, and note the original values before changing them. The software is provided as is, without warranty of any kind
-(see the license), and you use it at your own risk.
+These airflows are commissioning settings: an installer sets them so that the unit ventilates the home as designed
+and as local regulations may require. A change is written to the unit, like one in the installer menu, and stays after
+Home Assistant stops. Note the original values first, check with your installer if in doubt, and change them
+occasionally rather than from automations that rewrite them every few minutes. You are responsible for the values you
+set. The software is provided as is, without warranty of any kind (see the license), and you use it at your own risk.
 
 This integration was developed with the help of AI (Claude, by Anthropic). Its maintainer reviewed it and tested it on
 a ComfoAir Q600.
@@ -59,12 +60,6 @@ and step are the ones the unit reports, so a value it would refuse can't be ente
   the unit or in the app, since the limits of one speed may depend on the others.
 - Nothing is ever written except when you set a value. The new value shows at once. The unit refuses requests for a
   moment after a write, so the four airflows and their limits are read back after 1, 2 and 4 seconds, until it answers.
-
-## Caution
-
-These airflows were set when the unit was commissioned, to ventilate the home as designed. A change is written to the
-unit's settings, like a change in the installer menu, and stays when Home Assistant stops. Change them occasionally:
-don't build automations that rewrite them every few minutes.
 
 ## License
 
