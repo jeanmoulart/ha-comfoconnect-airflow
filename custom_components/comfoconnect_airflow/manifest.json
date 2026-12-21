@@ -1,13 +1,13 @@
 {
   "domain": "comfoconnect_airflow",
   "name": "ComfoConnect airflow",
-  "codeowners": [],
+  "codeowners": ["@jeanmoulart"],
   "config_flow": true,
   "dependencies": ["comfoconnect"],
-  "documentation": "https://github.com/OWNER/ha-comfoconnect-airflow",
+  "documentation": "https://github.com/jeanmoulart/ha-comfoconnect-airflow",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/OWNER/ha-comfoconnect-airflow/issues",
+  "issue_tracker": "https://github.com/jeanmoulart/ha-comfoconnect-airflow/issues",
   "requirements": ["aiocomfoconnect>=0.4.5"],
   "version": "0.1.0"
 }
