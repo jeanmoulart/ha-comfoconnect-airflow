@@ -1,0 +1,52 @@
+# ComfoConnect airflow
+
+Read and change the airflow of each fan speed (away, low, medium, high) of a Zehnder ComfoAir Q from Home Assistant.
+
+The [ComfoConnect integration](https://github.com/michaelarnauts/home-assistant-comfoconnect) keeps these airflows as
+commissioning settings, changed on the unit's display or in the Zehnder app. This companion integration adds them as
+four numbers on the ventilation unit's device, for those who want to tune them without the installer menu.
+
+## Requirements
+
+- Home Assistant 2025.2 or later.
+- The ComfoConnect integration based on aiocomfoconnect 0.4.5 or later, set up and connected to a ComfoConnect LAN C.
+  The integration built into Home Assistant core, configured in YAML, is not supported.
+
+This integration opens no connection of its own: it uses the session of the ComfoConnect integration. The LAN C accepts
+one session at a time, so a second one would disconnect it.
+
+## Installation
+
+Copy `custom_components/comfoconnect_airflow` to the `custom_components` folder of your configuration, or add this
+repository as a custom repository of type *Integration*. Restart Home Assistant, then add **ComfoConnect airflow** under
+**Settings** > **Devices & services**. With a single bridge there is nothing to choose.
+
+## Entities
+
+| Entity | Fan speed |
+|---|---|
+| Airflow away | Away (0) |
+| Airflow low | Low (1) |
+| Airflow medium | Medium (2) |
+| Airflow high | High (3) |
+
+They are configuration numbers in m³/h, shown in a box rather than a slider so that a change is deliberate. Their range
+and step are the ones the unit reports, so a value it would refuse can't be entered.
+
+## How it works
+
+- Every 30 seconds, like the numbers of the ComfoConnect integration, one request reads the four airflows.
+- The limits of each speed are read with its value at startup, after a change, and when a poll finds a value changed on
+  the unit or in the app, since the limits of one speed may depend on the others.
+- Nothing is ever written except when you set a value. The new value shows at once. The unit refuses requests for a
+  moment after a write, so the four airflows and their limits are read back after 1, 2 and 4 seconds, until it answers.
+
+## Caution
+
+These airflows were set when the unit was commissioned, to ventilate the home as designed. A change is written to the
+unit's settings, like a change in the installer menu, and stays when Home Assistant stops. Change them occasionally:
+don't build automations that rewrite them every few minutes.
+
+## License
+
+MIT
