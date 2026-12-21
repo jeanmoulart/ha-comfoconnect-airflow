@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Choisissez la passerelle ComfoConnect dont vous voulez lire et modifier les débits des paliers.",
+        "data": {
+          "bridge_uuid": "Passerelle ComfoConnect"
+        }
+      }
+    },
+    "abort": {
+      "no_bridges": "Aucune passerelle ComfoConnect connectée n'a été trouvée. Installez d'abord l'intégration ComfoConnect basée sur aiocomfoconnect et vérifiez qu'elle est connectée.",
+      "already_configured": "Les débits de toutes les passerelles ComfoConnect connectées sont déjà configurés."
+    }
+  },
+  "entity": {
+    "number": {
+      "airflow_away": { "name": "Débit absent" },
+      "airflow_low": { "name": "Débit palier 1" },
+      "airflow_medium": { "name": "Débit palier 2" },
+      "airflow_high": { "name": "Débit palier 3" }
+    }
+  },
+  "exceptions": {
+    "bridge_unavailable": {
+      "message": "L'intégration ComfoConnect n'est pas connectée à la passerelle."
+    },
+    "write_failed": {
+      "message": "La VMC n'a pas accepté le débit : {error}"
+    }
+  }
+}

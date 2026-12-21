@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "number": {
+      "airflow_away": { "default": "mdi:fan-chevron-down" },
+      "airflow_low": { "default": "mdi:fan-speed-1" },
+      "airflow_medium": { "default": "mdi:fan-speed-2" },
+      "airflow_high": { "default": "mdi:fan-speed-3" }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Choose the ComfoConnect bridge whose fan speed airflows you want to read and change.",
+        "data": {
+          "bridge_uuid": "ComfoConnect bridge"
+        }
+      }
+    },
+    "abort": {
+      "no_bridges": "No connected ComfoConnect bridge was found. Set up the ComfoConnect integration based on aiocomfoconnect first, and check that it is connected.",
+      "already_configured": "The airflows of every connected ComfoConnect bridge are already set up."
+    }
+  },
+  "entity": {
+    "number": {
+      "airflow_away": { "name": "Airflow away" },
+      "airflow_low": { "name": "Airflow low" },
+      "airflow_medium": { "name": "Airflow medium" },
+      "airflow_high": { "name": "Airflow high" }
+    }
+  },
+  "exceptions": {
+    "bridge_unavailable": {
+      "message": "The ComfoConnect integration is not connected to the bridge."
+    },
+    "write_failed": {
+      "message": "The ventilation unit did not accept the airflow: {error}"
+    }
+  }
+}
