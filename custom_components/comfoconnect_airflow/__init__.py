@@ -14,7 +14,11 @@ type AirflowConfigEntry = ConfigEntry[AirflowCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: AirflowConfigEntry) -> bool:
-    """Set up the airflows; retried later while the ComfoConnect integration has no session."""
+    """Set up the airflows; retried later while the ComfoConnect integration has no session.
+
+    Returns a boolean: Home Assistant before 2026.11 requires one, and later versions still accept it from custom
+    integrations.
+    """
     coordinator = AirflowCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
