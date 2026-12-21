@@ -23,17 +23,22 @@ a ComfoAir Q600.
 ## Requirements
 
 - Home Assistant 2025.2 or later.
-- The ComfoConnect integration based on aiocomfoconnect 0.4.5 or later, set up and connected to a ComfoConnect LAN C.
-  The integration built into Home Assistant core, configured in YAML, is not supported.
+- The [ComfoConnect integration](https://github.com/michaelarnauts/home-assistant-comfoconnect) based on aiocomfoconnect
+  0.4.5 or later, set up and connected to a ComfoConnect LAN C. It is not in the HACS catalog: add its repository as a
+  custom repository in HACS, or copy it by hand. The integration built into Home Assistant core, configured in YAML, is
+  not supported.
 
 This integration opens no connection of its own: it uses the session of the ComfoConnect integration. The LAN C accepts
 one session at a time, so a second one would disconnect it.
 
 ## Installation
 
-Copy `custom_components/comfoconnect_airflow` to the `custom_components` folder of your configuration, or add this
-repository as a custom repository of type *Integration*. Restart Home Assistant, then add **ComfoConnect airflow** under
-**Settings** > **Devices & services**. With a single bridge there is nothing to choose.
+In HACS, add `https://github.com/jeanmoulart/ha-comfoconnect-airflow` as a custom repository of type *Integration*
+and download **ComfoConnect airflow**. You can also copy `custom_components/comfoconnect_airflow` to the
+`custom_components` folder of your configuration.
+
+Restart Home Assistant, then add **ComfoConnect airflow** under **Settings** > **Devices & services**. With a single
+bridge there is nothing to choose.
 
 ## Entities
 
