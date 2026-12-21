@@ -17,6 +17,9 @@ as local regulations may require. You are responsible for the values you set: ch
 doubt, and note the original values before changing them. The software is provided as is, without warranty of any kind
 (see the license), and you use it at your own risk.
 
+This integration was developed with the help of AI (Claude, by Anthropic). Its maintainer reviewed it and tested it on
+a ComfoAir Q600.
+
 ## Requirements
 
 - Home Assistant 2025.2 or later.
