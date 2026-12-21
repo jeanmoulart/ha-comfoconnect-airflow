@@ -22,7 +22,7 @@ a ComfoAir Q600.
 
 ## Requirements
 
-- Home Assistant 2025.2 or later.
+- Home Assistant 2026.8 or later.
 - The [ComfoConnect integration](https://github.com/michaelarnauts/home-assistant-comfoconnect) based on aiocomfoconnect
   0.4.5 or later, set up and connected to a ComfoConnect LAN C. It is not in the HACS catalog: add its repository as a
   custom repository in HACS, or copy it by hand. The integration built into Home Assistant core, configured in YAML, is

@@ -42,11 +42,7 @@ def _device_info(hass: HomeAssistant, bridge_uuid: str) -> DeviceInfo:
     identifier = (PARENT_DOMAIN, bridge_uuid)
     fields: dict = {"identifiers": {identifier}}
     if (parent_entry := loaded_bridges(hass).get(bridge_uuid)) is not None:
-        registry = dr.async_get(hass)
-        if hasattr(registry, "async_get_device_by_identifier"):
-            parent = registry.async_get_device_by_identifier(identifier, parent_entry.entry_id)
-        else:
-            parent = registry.async_get_device(identifiers={identifier})
+        parent = dr.async_get(hass).async_get_device_by_identifier(identifier, parent_entry.entry_id)
         if parent is not None:
             fields |= {"name": parent.name_by_user or parent.name, "manufacturer": parent.manufacturer}
             fields |= {"model": parent.model}
