@@ -1,6 +1,0 @@
-# Home Assistant 2026.8.3, the oldest release this integration supports (hacs.json).
-# Before 2026.11 only the community test package exists.
-pytest-homeassistant-custom-component==0.13.357
-# The release Home Assistant 2026.8.3 pins; the test package leaves it open.
-habluetooth==6.26.5
-aiocomfoconnect==0.4.5

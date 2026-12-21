@@ -36,7 +36,7 @@ def _device_info(hass: HomeAssistant, bridge_uuid: str) -> DeviceInfo:
     """Describe the ventilation unit like the device of the ComfoConnect integration.
 
     Identifiers are unique per config entry: the two integrations each get a device for the unit, which Home Assistant
-    links. Without a name, ours would have none, or be named after this entry.
+    links. Without a name, ours would be named after this entry.
     """
     identifier = (PARENT_DOMAIN, bridge_uuid)
     parent = None

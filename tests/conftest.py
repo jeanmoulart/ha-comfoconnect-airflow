@@ -9,24 +9,12 @@ import pytest
 from homeassistant.config_entries import ConfigEntry, ConfigFlow
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from pytest_homeassistant.common import MockConfigEntry, MockModule, mock_config_flow, mock_integration, mock_platform
 
 from custom_components.comfoconnect_airflow import coordinator
 from custom_components.comfoconnect_airflow.const import CONF_BRIDGE_UUID, DOMAIN, PARENT_DOMAIN
 
-from .common import (
-    BRIDGE_UUID,
-    FakeUnit,
-    MockConfigEntry,
-    MockModule,
-    mock_config_flow,
-    mock_integration,
-    mock_platform,
-)
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Load the integration from custom_components; the older test package needs it asked for."""
+from .common import BRIDGE_UUID, FakeUnit
 
 
 @pytest.fixture(autouse=True)
@@ -57,7 +45,7 @@ class ComfoConnectFlow(ConfigFlow):
 def comfoconnect_integration(hass: HomeAssistant, sessions: dict[str, Any]) -> Generator[None]:
     """Stand in for the ComfoConnect integration: its entries keep the session and own the unit's device."""
 
-    async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
         entry.runtime_data = sessions[entry.unique_id]
         dr.async_get(hass).async_get_or_create(
             config_entry_id=entry.entry_id,
@@ -66,16 +54,12 @@ def comfoconnect_integration(hass: HomeAssistant, sessions: dict[str, Any]) -> G
             manufacturer="Zehnder",
             model="ComfoAir Q600",
         )
-        return True
 
-    async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-        return True
+    async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+        pass
 
-    # A custom integration, like the real one.
     mock_integration(
-        hass,
-        MockModule(PARENT_DOMAIN, async_setup_entry=async_setup_entry, async_unload_entry=async_unload_entry),
-        built_in=False,
+        hass, MockModule(PARENT_DOMAIN, async_setup_entry=async_setup_entry, async_unload_entry=async_unload_entry)
     )
     mock_platform(hass, f"{PARENT_DOMAIN}.config_flow", None)
     with mock_config_flow(PARENT_DOMAIN, ComfoConnectFlow):

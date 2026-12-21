@@ -13,10 +13,11 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.comfoconnect_airflow.const import UPDATE_INTERVAL
 
-from .common import BRIDGE_UUID, FakeUnit, MockConfigEntry, poll
+from .common import BRIDGE_UUID, FakeUnit, poll
 
 AWAY = "number.comfoairq_airflow_away"
 LOW = "number.comfoairq_airflow_low"

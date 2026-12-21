@@ -23,7 +23,7 @@ a ComfoAir Q600.
 
 ## Requirements
 
-- Home Assistant 2026.8 or later.
+- Home Assistant 2026.12 or later.
 - The [ComfoConnect integration](https://github.com/michaelarnauts/home-assistant-comfoconnect) based on aiocomfoconnect
   0.4.5 or later, set up and connected to a ComfoConnect LAN C. It is not in the HACS catalog: add its repository as a
   custom repository in HACS, or copy it by hand. The integration built into Home Assistant core, configured in YAML, is
@@ -64,14 +64,11 @@ and step are the ones the unit reports, so a value it would refuse can't be ente
 <!-- ha-marketplace:exclude-start -->
 ## Development
 
-The tests run against a fake unit and a stand-in for the ComfoConnect integration, on the latest Home Assistant release
-and on the oldest one this integration supports:
+The tests run against a fake unit and a stand-in for the ComfoConnect integration:
 
 ```sh
 uv venv --python 3.14 && uv pip install -r requirements_test.txt && .venv/bin/python -m pytest
 ```
-
-`requirements_test_oldest.txt` installs the oldest supported release instead.
 <!-- ha-marketplace:exclude-end -->
 
 ## License

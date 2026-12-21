@@ -7,10 +7,11 @@ from typing import Any
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.comfoconnect_airflow.const import CONF_BRIDGE_UUID, DOMAIN
 
-from .common import BRIDGE_UUID, OTHER_BRIDGE_UUID, FakeUnit, MockConfigEntry
+from .common import BRIDGE_UUID, OTHER_BRIDGE_UUID, FakeUnit
 from .conftest import add_comfoconnect_entry
 
 

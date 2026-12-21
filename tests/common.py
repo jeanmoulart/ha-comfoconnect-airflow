@@ -1,4 +1,4 @@
-"""A ComfoAir Q behind its LAN C bridge, without a network, and the test helpers of both test packages."""
+"""A ComfoAir Q behind its LAN C bridge, without a network."""
 
 from __future__ import annotations
 
@@ -10,27 +10,7 @@ from aiocomfoconnect.exceptions import AioComfoConnectTimeout, ComfoConnectRmiEr
 from aiocomfoconnect.properties import Property, PropertyConstraints
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
-
-try:
-    from pytest_homeassistant.common import (
-        MockConfigEntry,
-        MockModule,
-        async_fire_time_changed,
-        mock_config_flow,
-        mock_integration,
-        mock_platform,
-    )
-except ImportError:  # Before Home Assistant 2026.11 there is only the community test package.
-    from pytest_homeassistant_custom_component.common import (
-        MockConfigEntry,
-        MockModule,
-        async_fire_time_changed,
-        mock_config_flow,
-        mock_integration,
-        mock_platform,
-    )
-
-__all__ = ["MockConfigEntry", "MockModule", "mock_config_flow", "mock_integration", "mock_platform"]
+from pytest_homeassistant.common import async_fire_time_changed
 
 BRIDGE_UUID = "00000000000000000000000000000001"
 OTHER_BRIDGE_UUID = "00000000000000000000000000000002"

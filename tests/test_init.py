@@ -8,10 +8,11 @@ from aiocomfoconnect.const import ConnectionState
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.comfoconnect_airflow.const import CONF_BRIDGE_UUID, DOMAIN
 
-from .common import BRIDGE_UUID, FakeUnit, MockConfigEntry, poll
+from .common import BRIDGE_UUID, FakeUnit, poll
 
 
 async def test_unload(hass: HomeAssistant, airflow_entry: MockConfigEntry, comfoconnect_entry: MockConfigEntry) -> None:
